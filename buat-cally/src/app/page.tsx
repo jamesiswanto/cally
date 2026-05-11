@@ -30,35 +30,83 @@ export default function Home() {
     setStep(4);
   };
 
+  // Variabel untuk animasi typing
+  const sentence = "Hey, Cally.";
+
+  const containerVariants = {
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1, // Kecepatan ketikan tiap huruf
+        delayChildren: 0.5,
+      },
+    },
+  };
+
+  const letterVariants = {
+    hidden: { opacity: 0, display: "none" },
+    visible: {
+      opacity: 1,
+      display: "inline-block"
+    },
+  };
+
   return (
-    <main className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-4 overflow-hidden font-sans">
+    <main className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-4 overflow-hidden font-sans relative">
       {/* Secret message for the tech-savvy */}
       <div style={{ display: "none" }}>
         Hey Cally, no peeking at the inspect element! Just focus on the question ;)
       </div>
 
       <AnimatePresence mode="wait">
-        {/* FASE 0: THE ENTRANCE */}
+        {/* FASE 0: THE ENTRANCE (With Typing Effect) */}
         {step === 0 && (
           <motion.div
             key="step0"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -20 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-pink-400">
-              Hey, Cally.
-            </h1>
-            <p className="text-lg text-slate-300 mb-8">
-              Got something special to show you.
-            </p>
-            <button
+            <motion.h1
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="text-4xl md:text-6xl font-bold mb-6 text-pink-400"
+            >
+              {sentence.split("").map((char, index) => (
+                <motion.span key={index} variants={letterVariants}>
+                  {/* Kalau char adalah spasi, ganti jadi non-breaking space biar lebarnya muncul */}
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))}
+              {/* Animasi kursor berkedip ala terminal */}
+              <motion.span
+                animate={{ opacity: [0, 1, 0] }}
+                transition={{ repeat: Infinity, duration: 0.8 }}
+                className="inline-block w-1 h-10 md:h-14 bg-pink-400 ml-1"
+              />
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2 }} // Muncul setelah typing selesai
+              className="text-lg text-slate-300 mb-8"
+            >
+              I've been keeping this for a while... ready?
+            </motion.p>
+
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 2.5 }}
               onClick={() => setStep(1)}
               className="px-6 py-3 bg-white text-slate-900 rounded-full font-semibold hover:bg-pink-100 transition-colors shadow-[0_0_20px_rgba(244,114,182,0.3)]"
             >
               Unlock the Memory
-            </button>
+            </motion.button>
           </motion.div>
         )}
 
@@ -75,40 +123,38 @@ export default function Home() {
             <div className="p-6 bg-slate-900 rounded-2xl border border-slate-800 shadow-xl">
               <p className="text-slate-300 leading-relaxed text-lg">
                 Since day one, every chat and moment with you has just felt different.
-                I love how we can literally vibe about anything from the deep stuff to the most random things ever.
+                I love how we can literally vibe about anything from the deep stuff to the most random things ever
               </p>
 
-              {/* THE POLAROIDS */}
               <div className="flex flex-wrap justify-center gap-4 mt-8 items-center">
-
-                {/* Foto 1 - Ukuran foto menyesuaikan biar gak ke crop */}
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 0 }}
                   className="bg-white p-2 pb-6 rounded shadow-lg transform -rotate-6 w-40"
                 >
                   <img src="/foto1.jpeg" alt="Us" className="w-full h-auto rounded-sm" />
-                  <p className="text-slate-900 text-xs text-center mt-2 font-mono font-bold">Core memories</p>
+                  <p className="text-slate-900 text-xs text-center mt-2 font-mono font-bold">Cute</p>
                 </motion.div>
 
-                {/* Foto 2 */}
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 0 }}
                   className="bg-white p-2 pb-6 rounded shadow-lg transform rotate-3 w-40 mt-4 md:mt-0"
                 >
                   <img src="/foto2.jpeg" alt="Us" className="w-full h-auto rounded-sm" />
-                  <p className="text-slate-900 text-xs text-center mt-2 font-mono font-bold">Good vibes</p>
+                  <p className="text-slate-900 text-xs text-center mt-2 font-mono font-bold">Stunning</p>
                 </motion.div>
 
-                {/* Foto 3 */}
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 0 }}
                   className="bg-white p-2 pb-6 rounded shadow-lg transform -rotate-2 w-40"
                 >
                   <img src="/foto3.jpeg" alt="Us" className="w-full h-auto rounded-sm" />
-                  <p className="text-slate-900 text-xs text-center mt-2 font-mono font-bold">More to come?</p>
+                  <p className="text-slate-900 text-xs text-center mt-2 font-mono font-bold">Wholesome</p>
                 </motion.div>
-
               </div>
+
+              <p className="mt-8 text-center text-sm italic text-pink-300/80 animate-pulse">
+                More to come?
+              </p>
             </div>
             <button
               onClick={() => setStep(2)}
@@ -131,16 +177,16 @@ export default function Home() {
             <h2 className="text-3xl font-bold text-pink-400">Why You?</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left mt-6">
               <div className="p-4 bg-slate-900 rounded-xl border border-pink-500/30">
-                ✨ The way you see the world always amazes me.
+                ✨ The way you see the world always amazes me
               </div>
               <div className="p-4 bg-slate-900 rounded-xl border border-pink-500/30">
-                😊 Your laugh that never fails to make me smile.
+                😊 Your laugh that never fails to make me smile
               </div>
               <div className="p-4 bg-slate-900 rounded-xl border border-pink-500/30">
-                🤝 The comfort I feel whenever I'm around you.
+                🤝 The comfort I feel whenever I'm around you
               </div>
               <div className="p-4 bg-slate-900 rounded-xl border border-pink-500/30">
-                🚀 How you're always there to support whatever I do.
+                🚀 How you're always there to support whatever I do
               </div>
             </div>
             <button
@@ -165,7 +211,6 @@ export default function Home() {
             </h1>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-8 h-40">
-              {/* Tombol YES */}
               <button
                 onClick={handleYes}
                 className="px-10 py-4 text-xl bg-pink-500 text-white rounded-full font-bold hover:bg-pink-400 hover:scale-110 transition-all shadow-[0_0_30px_rgba(236,72,153,0.5)] z-10"
@@ -173,7 +218,6 @@ export default function Home() {
                 YES!
               </button>
 
-              {/* Tombol NO (The Trolling Button) */}
               <motion.button
                 animate={{ x: noPosition.x, y: noPosition.y }}
                 onHoverStart={moveNoButton}
@@ -201,6 +245,13 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Personal Note Footer */}
+      <footer className="absolute bottom-8 w-full text-center">
+        <p className="font-[family-name:var(--font-cormorant)] text-[13px] tracking-[0.15em] text-white/25 uppercase">
+          Made with ❤️ by James — June 6, 2026
+        </p>
+      </footer>
     </main>
   );
 }
