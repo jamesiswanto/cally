@@ -245,13 +245,6 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Personal Note Footer */}
-      <footer className="absolute bottom-8 w-full text-center">
-        <p className="font-[family-name:var(--font-cormorant)] text-[13px] tracking-[0.15em] text-white/25 uppercase">
-          Made with ❤️ by James — June 6, 2026
-        </p>
-      </footer>
     </main>
   );
 }
